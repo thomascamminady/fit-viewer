@@ -1,8 +1,14 @@
-out
-dist
-node_modules
-.vscode-test/
+# Build output
+dist/
+out/
 *.vsix
-src/test/*.fit
+
+# Tooling
+node_modules/
+.vscode-test/
 .DS_Store
-vis
+
+# Python sandbox in vis/
+.venv/
+__pycache__/
+.ipynb_checkpoints/

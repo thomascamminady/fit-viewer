@@ -1,26 +1,23 @@
 {
-	"compilerOptions": {
-		"module": "NodeNext", // ✅ Allows importing both CommonJS and ES modules
-		"moduleResolution": "NodeNext",
-		"target": "ES2022",
-		"lib": [
-			"ES2022",
-			"DOM"
-		],
-		"allowJs": true,
-		"checkJs": false,
-		"skipLibCheck": true,
-		"noImplicitAny": false,
-		"outDir": "out",
-		"types": [
-			"node",
-			"vscode",
-			"mocha"
-		],
-		"esModuleInterop": true,
-		"resolveJsonModule": true
-	},
-	"include": [
-		"src"
-	]
+  // Type-checks the extension host, shared core and unit tests. The webview and the
+  // integration tests have their own tsconfig.json (DOM / mocha globals). esbuild does the emitting.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src/core", "src/extension", "test/unit", "test/fixtures", "vitest.config.mts"]
 }

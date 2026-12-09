@@ -1,11 +1,10 @@
-.vscode/**
-.vscode-test/**
-src/**
-.gitignore
-.yarnrc
-vsc-extension-quickstart.md
-**/tsconfig.json
-**/eslint.config.mjs
-**/*.map
-**/*.ts
-**/.vscode-test.*
+# Package only what the extension needs at runtime: the bundles, icon and docs.
+# vsce applies "!" patterns after all others, so list file types rather than excluding maps.
+**
+!dist/*.js
+!dist/*.css
+!dist/THIRD_PARTY_NOTICES.txt
+!icon.png
+!README.md
+!CHANGELOG.md
+!LICENSE.md
