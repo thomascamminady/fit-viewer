@@ -62,10 +62,13 @@ The code is split by where it runs:
 
 ### Publish
 
+Bump `version` in `package.json`, add a section to `CHANGELOG.md`, then build the package:
+
 ```sh
-npx vsce login thomascamminady    # once, with a Marketplace personal access token
-npx vsce publish --no-dependencies
+npm run package
 ```
+
+Upload the `.vsix` on the [publisher page](https://marketplace.visualstudio.com/manage/publishers/thomascamminady) (**…** → **Update**). To publish from the command line instead, sign in with `az login` as a member of the publisher and run `npx vsce publish --no-dependencies --azure-credential`. Personal access tokens (`vsce login`) no longer work: Azure DevOps retired them for Marketplace publishing on 2026-12-01.
 
 All runtime dependencies are bundled into `dist/`, so the package doesn't include `node_modules`. The production build also writes `dist/THIRD_PARTY_NOTICES.txt` with the licenses of the bundled code.
 
