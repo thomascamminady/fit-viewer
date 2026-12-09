@@ -1,0 +1,8 @@
+dist/
+out/
+.vscode-test/
+node_modules/
+vis/
+package-lock.json
+*.vsix
+*.fit

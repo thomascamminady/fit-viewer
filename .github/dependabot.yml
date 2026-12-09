@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      # TypeScript is held below 6.1 until typescript-eslint supports it; bump both together.
+      dev-dependencies:
+        dependency-type: development
+      runtime-dependencies:
+        dependency-type: production
+    ignore:
+      # Keep the API types at the oldest VS Code version declared in engines.vscode.
+      - dependency-name: '@types/vscode'
+      # Stay on @types/node 22, the oldest vitest accepts, to stay close to the Node 20 that VS Code 1.96 runs.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: uv
+    directory: /vis
+    schedule:
+      interval: monthly
+    groups:
+      vis:
+        patterns: ['*']

@@ -1,53 +1,121 @@
 {
   "name": "fit-viewer",
   "displayName": "FIT File Viewer",
-  "description": "A VSCode extension to preview .fit files",
-  "version": "0.6.0",
+  "description": "Open .fit activity files in VS Code: route map, interactive charts and every decoded FIT message as a table.",
+  "version": "0.7.0",
+  "publisher": "thomascamminady",
+  "author": "Thomas Camminady",
+  "license": "MIT",
+  "icon": "icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/thomascamminady/fit-viewer"
   },
-  "icon": "icon.png",
-  "publisher": "thomascamminady",
-  "author": "Thomas Camminady",
+  "bugs": {
+    "url": "https://github.com/thomascamminady/fit-viewer/issues"
+  },
+  "homepage": "https://github.com/thomascamminady/fit-viewer#readme",
   "engines": {
     "vscode": "^1.96.0"
   },
   "categories": [
+    "Visualization",
+    "Data Science",
     "Other"
   ],
-  "activationEvents": [
-    "*"
+  "keywords": [
+    "fit",
+    "garmin",
+    "wahoo",
+    "ant+",
+    "gps",
+    "activity",
+    "running",
+    "cycling"
   ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
   "contributes": {
     "customEditors": [
       {
         "viewType": "fitViewer.fitEditor",
         "displayName": "FIT File Viewer",
+        "priority": "default",
         "selector": [
           {
             "filenamePattern": "*.fit"
           }
         ]
       }
-    ]
+    ],
+    "configuration": {
+      "title": "FIT File Viewer",
+      "properties": {
+        "fitViewer.map.tileUrl": {
+          "type": "string",
+          "default": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          "scope": "application",
+          "markdownDescription": "URL template for the map background tiles (`{z}`, `{x}`, `{y}` and optionally `{s}` are replaced). Set to an empty string to draw the route without a background map and without any network requests."
+        },
+        "fitViewer.map.attribution": {
+          "type": "string",
+          "default": "© OpenStreetMap contributors",
+          "scope": "application",
+          "markdownDescription": "Attribution text shown on the map. Change it together with `#fitViewer.map.tileUrl#` to credit your tile provider."
+        },
+        "fitViewer.includeUnknownData": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Also show messages and fields that are not part of the public FIT profile (for example manufacturer-specific messages) in the **Data** tab."
+        }
+      }
+    }
   },
-  "main": "./out/extension.js",
   "scripts": {
-    "compile": "tsc -p ./ && npm run copy-assets",
-    "copy-assets": "copyfiles -u 1 media/* out/media/",
-    "package": "vsce package"
-  },
-  "devDependencies": {
-    "@types/mocha": "^10.0.10",
-    "@types/node": "^20.0.0",
-    "@types/vscode": "^1.96.0",
-    "@vscode/vsce": "^2.19.0",
-    "typescript": "^5.7.3",
-    "copyfiles": "^2.4.1"
+    "vscode:prepublish": "npm run build -- --production",
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p . && tsc -p src/webview && tsc -p test/integration",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pretest:integration": "npm run build",
+    "test:integration": "vscode-test",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "package": "vsce package --no-dependencies",
+    "clean": "node -e \"for (const d of ['dist', 'out']) require('fs').rmSync(d, { recursive: true, force: true })\""
   },
   "dependencies": {
-    "@garmin/fitsdk": "^21.161.0",
-    "arquero": "^7.2.0"
+    "@garmin/fitsdk": "^21.223.0",
+    "leaflet": "^1.9.4",
+    "vega": "^6.4.0",
+    "vega-embed": "^7.4.1",
+    "vega-interpreter": "^2.3.2",
+    "vega-lite": "^6.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.7",
+    "@types/vscode": "~1.96.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.0.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }
